@@ -1,0 +1,13 @@
+/.venv/
+/runtime/
+/data/
+__pycache__/
+.pytest_cache/
+.env*
+*.pyc
+*.pt
+*.joblib
+*.sqlite
+*.parquet
+*.part
+*.log

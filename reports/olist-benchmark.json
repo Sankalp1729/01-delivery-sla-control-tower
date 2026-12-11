@@ -1,0 +1,358 @@
+{
+  "dataset": "olist",
+  "quality": {
+    "orders_seen": 99441,
+    "known_deliveries": 96476,
+    "eligible_deliveries": 96453,
+    "excluded_known_deliveries": 23,
+    "late_deliveries": 6535,
+    "batches": 26,
+    "unique_events": 392856,
+    "duplicates": 0,
+    "quarantined": 0,
+    "repeat_batch_was_noop": true
+  },
+  "risk": {
+    "validation_start": "2018-03-03",
+    "holdout_start": "2018-05-26",
+    "training_unmatured_excluded": 3677,
+    "validation_unmatured_excluded": 2000,
+    "training_orders": 54153,
+    "validation_orders": 17260,
+    "holdout_orders": 19363,
+    "holdout_late_orders": 674,
+    "no_skill_average_precision": 0.034808655683520116,
+    "validation_average_precision": {
+      "logistic": 0.17143887594139734,
+      "histogram_gradient_boosting": 0.15960982655211997
+    },
+    "validation_target_review_share": 0.1,
+    "selected_model": "logistic",
+    "threshold": 0.09773296977841985,
+    "holdout": {
+      "logistic": {
+        "average_precision": 0.07454803186464634,
+        "roc_auc": 0.7125556488980253,
+        "review_share": 0.1273046532045654,
+        "review_precision": 0.06125760649087221,
+        "review_recall": 0.22403560830860533,
+        "reviews": 2465
+      },
+      "histogram_gradient_boosting": {
+        "average_precision": 0.0926883203894054,
+        "roc_auc": 0.7504868062950755,
+        "review_share": 0.19903940505087023,
+        "review_precision": 0.09029579657498703,
+        "review_recall": 0.516320474777448,
+        "reviews": 3854
+      }
+    }
+  },
+  "diagnostic_probe": {
+    "late_arrivals_accepted": 1,
+    "duplicate_events_ignored": 1,
+    "events_quarantined": 2,
+    "same_batch_replay_was_noop": true,
+    "known_deliveries_before_backfill": 0,
+    "known_deliveries_after_backfill": 1,
+    "stored_events_after_replay": 2
+  },
+  "monthly": [
+    {
+      "month": "2016-09",
+      "deliveries": 1,
+      "late": 1,
+      "late_rate": 1.0
+    },
+    {
+      "month": "2016-10",
+      "deliveries": 266,
+      "late": 2,
+      "late_rate": 0.00752
+    },
+    {
+      "month": "2016-12",
+      "deliveries": 1,
+      "late": 0,
+      "late_rate": 0.0
+    },
+    {
+      "month": "2017-01",
+      "deliveries": 749,
+      "late": 22,
+      "late_rate": 0.02937
+    },
+    {
+      "month": "2017-02",
+      "deliveries": 1651,
+      "late": 49,
+      "late_rate": 0.02968
+    },
+    {
+      "month": "2017-03",
+      "deliveries": 2545,
+      "late": 116,
+      "late_rate": 0.04558
+    },
+    {
+      "month": "2017-04",
+      "deliveries": 2303,
+      "late": 151,
+      "late_rate": 0.06557
+    },
+    {
+      "month": "2017-05",
+      "deliveries": 3544,
+      "late": 106,
+      "late_rate": 0.02991
+    },
+    {
+      "month": "2017-06",
+      "deliveries": 3134,
+      "late": 95,
+      "late_rate": 0.03031
+    },
+    {
+      "month": "2017-07",
+      "deliveries": 3861,
+      "late": 108,
+      "late_rate": 0.02797
+    },
+    {
+      "month": "2017-08",
+      "deliveries": 4191,
+      "late": 122,
+      "late_rate": 0.02911
+    },
+    {
+      "month": "2017-09",
+      "deliveries": 4150,
+      "late": 182,
+      "late_rate": 0.04386
+    },
+    {
+      "month": "2017-10",
+      "deliveries": 4478,
+      "late": 187,
+      "late_rate": 0.04176
+    },
+    {
+      "month": "2017-11",
+      "deliveries": 7288,
+      "late": 904,
+      "late_rate": 0.12404
+    },
+    {
+      "month": "2017-12",
+      "deliveries": 5513,
+      "late": 411,
+      "late_rate": 0.07455
+    },
+    {
+      "month": "2018-01",
+      "deliveries": 7069,
+      "late": 403,
+      "late_rate": 0.05701
+    },
+    {
+      "month": "2018-02",
+      "deliveries": 6556,
+      "late": 927,
+      "late_rate": 0.1414
+    },
+    {
+      "month": "2018-03",
+      "deliveries": 7003,
+      "late": 1328,
+      "late_rate": 0.18963
+    },
+    {
+      "month": "2018-04",
+      "deliveries": 6798,
+      "late": 306,
+      "late_rate": 0.04501
+    },
+    {
+      "month": "2018-05",
+      "deliveries": 6749,
+      "late": 443,
+      "late_rate": 0.06564
+    },
+    {
+      "month": "2018-06",
+      "deliveries": 6096,
+      "late": 71,
+      "late_rate": 0.01165
+    },
+    {
+      "month": "2018-07",
+      "deliveries": 6156,
+      "late": 208,
+      "late_rate": 0.03379
+    },
+    {
+      "month": "2018-08",
+      "deliveries": 6351,
+      "late": 393,
+      "late_rate": 0.06188
+    }
+  ],
+  "batch_manifest": [
+    {
+      "batch": "olist:2016-09",
+      "accepted": 5,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2016-10",
+      "accepted": 1099,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2016-11",
+      "accepted": 92,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2016-12",
+      "accepted": 8,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-01",
+      "accepted": 2455,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-02",
+      "accepted": 6413,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-03",
+      "accepted": 10470,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-04",
+      "accepted": 8768,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-05",
+      "accepted": 14853,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-06",
+      "accepted": 12983,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-07",
+      "accepted": 15165,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-08",
+      "accepted": 17309,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-09",
+      "accepted": 16682,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-10",
+      "accepted": 18197,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-11",
+      "accepted": 26246,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2017-12",
+      "accepted": 24791,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-01",
+      "accepted": 28112,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-02",
+      "accepted": 25889,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-03",
+      "accepted": 28502,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-04",
+      "accepted": 28569,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-05",
+      "accepted": 28031,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-06",
+      "accepted": 25268,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-07",
+      "accepted": 24362,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-08",
+      "accepted": 28504,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-09",
+      "accepted": 76,
+      "duplicates": 0,
+      "quarantined": 0
+    },
+    {
+      "batch": "olist:2018-10",
+      "accepted": 7,
+      "duplicates": 0,
+      "quarantined": 0
+    }
+  ]
+}

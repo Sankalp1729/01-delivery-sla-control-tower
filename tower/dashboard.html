@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery SLA Control Tower</title>
+<style>
+:root { color-scheme: light; --ink:#132522; --dim:#4f6762; --bg:#f4f7f3; --paper:#fff; --line:#dbe6df; --deep:#0d3c32; --green:#117959; --light:#e7f5ee; --amber:#92520c; --soft:#fff3de; }
+* { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+a { color:var(--green); } header { background:var(--deep); color:white; }
+.top { max-width:1160px; padding:20px 28px; margin:auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.brand { font-weight:700; letter-spacing:.03em; } .top a { color:#d2f1e2; font-size:14px; }
+main { max-width:1160px; margin:auto; padding:31px 28px 48px; }
+h1 { font-size:clamp(29px,4vw,46px); margin:3px 0 8px; letter-spacing:-.04em; line-height:1.1; }
+h2 { font-size:21px; margin:0 0 4px; letter-spacing:-.025em; }
+p { margin:0 0 15px; color:var(--dim); } .context { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+.source { padding:4px 9px; border-radius:5px; background:var(--light); color:var(--deep); font-weight:600; }
+.run { font-size:12px; color:var(--dim); font-family:Consolas,monospace; }
+.kpis { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin:22px 0; }
+.panel,.kpi { padding:20px; background:var(--paper); border:1px solid var(--line); border-radius:12px; }
+.kpi span { display:block; color:var(--dim); font-size:13px; } .kpi strong { font-size:28px; letter-spacing:-.03em; }
+.wide { margin-bottom:15px; } .split { display:grid; grid-template-columns:1.25fr 1fr; gap:15px; align-items:start; }
+.bars { display:grid; grid-template-columns:repeat(12,1fr); gap:7px; min-height:154px; padding:10px 0 0; }
+.bar { display:flex; flex-direction:column; justify-content:flex-end; min-width:0; gap:5px; text-align:center; font-size:10px; color:var(--dim); }
+.bar b { font-size:11px; color:var(--ink); } .bar i { display:block; height:var(--height); background:#58aa84; border-radius:5px 5px 1px 1px; }
+.bar:nth-last-child(1) i { background:#117959; } label { font-size:13px; color:var(--dim); display:block; }
+input,select { width:100%; padding:8px 10px; margin:3px 0 8px; border:1px solid #a8beb3; border-radius:6px; font:inherit; color:var(--ink); background:white; }
+button { font:inherit; font-weight:600; border-radius:6px; padding:8px 14px; border:0; background:var(--deep); color:white; cursor:pointer; }
+button:disabled { opacity:.65; cursor:wait; } button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #f2a83e; outline-offset:2px; }
+.form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 10px; } .result { margin-top:12px; padding:10px; background:var(--light); border-radius:7px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.result:empty,.error:empty { display:none; } .error { padding:12px; color:var(--amber); background:var(--soft); border-radius:6px; margin:12px 0; }
+details { margin-top:16px; } summary { cursor:pointer; font-weight:600; } .probe { white-space:pre-wrap; margin-top:8px; color:var(--dim); }
+@media(max-width:750px){ .kpis{grid-template-columns:repeat(2,1fr)} .split{grid-template-columns:1fr} .bars{overflow-x:auto;grid-template-columns:repeat(12,minmax(32px,1fr))} main,.top{padding-left:16px;padding-right:16px} }
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Delivery SLA Control Tower</div><a href="/docs">API tester ↗</a></div></header>
+<main>
+  <div class="context"><span class="source" id="source">Loading warehouse</span><span class="run" id="run"></span></div>
+  <h1>Delivery reliability</h1>
+  <p>Inspect the event ledger, review shipment risk at checkout, and trace findings back to a recorded run.</p>
+  <div class="error" role="alert" id="start-error"></div>
+  <section class="kpis" aria-label="Run metrics">
+    <div class="kpi"><span>Warehouse events</span><strong id="events">—</strong></div>
+    <div class="kpi"><span>Eligible deliveries</span><strong id="orders">—</strong></div>
+    <div class="kpi"><span>Late delivery rate</span><strong id="late">—</strong></div>
+    <div class="kpi"><span>Model holdout AP</span><strong id="ap">—</strong></div>
+  </section>
+  <section class="panel wide"><h2>Late delivery by order month</h2><p>Recent monthly cohorts. Hover over a bar for order counts.</p><div class="bars" id="bars" role="list" aria-label="Monthly late delivery rates"></div></section>
+  <div class="split">
+    <section class="panel"><h2>Score a sample order</h2><p>Checkout-time features only. Monday is day 0.</p>
+      <form id="score-form">
+        <div class="form-grid">
+          <label>Items<input name="item_count" type="number" min="1" max="1000" value="2" required></label>
+          <label>Sellers<input name="seller_count" type="number" min="1" max="1000" value="1" required></label>
+          <label>Order subtotal<input name="subtotal" type="number" min="0" max="1000000" step=".01" value="175" required></label>
+          <label>Freight charge<input name="freight" type="number" min="0" max="1000000" step=".01" value="24" required></label>
+          <label>Promised days<input name="promise_days" type="number" min="0" max="365" value="9" required></label>
+          <label>Purchase hour<input name="order_hour" type="number" min="0" max="23" value="15" required></label>
+          <label>Weekday<input name="order_weekday" type="number" min="0" max="6" value="2" required></label>
+          <label>Destination state<input name="state" maxlength="2" pattern="[A-Za-z]{2}" value="SP" required></label>
+        </div>
+        <button>Score order</button><div class="result" id="score-result" role="status"></div>
+      </form>
+    </section>
+    <section class="panel"><h2>Ask about this run</h2><p>Answers cite the run’s evidence. Optional local AI adds an explanation.</p>
+      <form id="assistant-form">
+        <label>Question<input name="question" value="What happened during the replay?" minlength="3" maxlength="250" required></label>
+        <button>Find evidence</button><div class="result" id="assistant-result" role="status"></div>
+      </form>
+      <details><summary>Data quality drill</summary><div class="probe" id="probe"></div></details>
+    </section>
+  </div>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const number = value => value.toLocaleString("en-IN");
+const percent = value => (100 * value).toFixed(1) + "%";
+async function load(url, payload) {
+  const options = payload ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)} : {};
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Check the submitted fields.");
+  return data;
+}
+load("/api/report").then(data => {
+  byId("source").textContent = data.dataset === "olist" ? "Olist historical benchmark" : "Synthetic demonstration";
+  byId("run").textContent = "Run " + data.run;
+  byId("events").textContent = number(data.quality.unique_events);
+  byId("orders").textContent = number(data.quality.eligible_deliveries);
+  byId("late").textContent = percent(data.quality.late_deliveries / data.quality.eligible_deliveries);
+  byId("ap").textContent = data.risk.holdout[data.risk.selected_model].average_precision.toFixed(3);
+  const months = data.monthly.slice(-12), maximum = Math.max(.01, ...months.map(row => row.late_rate));
+  for (const row of months) {
+    const bar = document.createElement("div"), value = document.createElement("b"), fill = document.createElement("i"), label = document.createElement("span");
+    bar.className = "bar"; bar.setAttribute("role", "listitem");
+    bar.title = row.month + " · " + number(row.late) + " late of " + number(row.deliveries);
+    value.textContent = percent(row.late_rate); label.textContent = row.month.slice(2);
+    fill.style.setProperty("--height", Math.max(3, Math.round(110 * row.late_rate / maximum)) + "px");
+    bar.append(value, fill, label); byId("bars").append(bar);
+  }
+  const probe = data.diagnostic_probe;
+  byId("probe").textContent = "Identical replay: no writes\nDuplicate events ignored: " + probe.duplicate_events_ignored +
+    "\nQuarantined events: " + probe.events_quarantined + "\nKnown deliveries before → after backfill: " +
+    probe.known_deliveries_before_backfill + " → " + probe.known_deliveries_after_backfill;
+}).catch(error => { byId("start-error").textContent = error.message; });
+function bind(formId, resultId, endpoint, payload, render) {
+  byId(formId).addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget, button = form.querySelector("button"), result = byId(resultId);
+    button.disabled = true; result.textContent = "Working…";
+    try { result.textContent = render(await load(endpoint, payload(Object.fromEntries(new FormData(form))))); }
+    catch (error) { result.textContent = error.message; }
+    finally { button.disabled = false; }
+  });
+}
+bind("score-form","score-result","/api/score",
+  fields => Object.fromEntries(Object.entries(fields).map(([key,value]) => [key, key === "state" ? value.toUpperCase() : Number(value)])),
+  result => "Risk score " + result.risk_score.toFixed(3) + " · " + (result.review ? "Flagged for review" : "Below review cutoff") + "\nCutoff " + result.threshold.toFixed(3) + " · " + result.model.replaceAll("_"," "));
+bind("assistant-form","assistant-result","/api/assistant", fields => fields,
+  result => [result.evidence, result.source ? "Evidence " + result.source : null,
+     result.explanation ? "Local AI explanation " + result.explanation : null].filter(Boolean).join("\n"));
+</script>
+</body>
+</html>

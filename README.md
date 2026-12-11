@@ -1,13 +1,27 @@
 # Delivery SLA Control Tower
 
+## Problem
+
 Reconstruct delivery history from order events, measure promised-date misses and rank orders for manual review at checkout. The local dashboard shows warehouse health, monthly SLA, model scores and evidence-backed questions about the current run.
 
-## Run the offline demo
+## Decision
+
+Queue orders for manual review at checkout. Validation selects by average precision and sets the cutoff at 10% review capacity. Holdout review share reached 12.73% for logistic and 19.90% for gradient boosting. A matched comparison at 5%, 10%, 15% and 20% capacity is planned.
+
+## What did not work
+
+The 10% review target did not transfer to the same holdout workload. Gradient boosting had higher holdout AP alongside a larger reviewed share. Validation selected logistic regression.
+
+## Limitations
+
+Olist receipt timing is simulated. The study observes historical delivered orders and provides point estimates for one holdout. Effects of real interventions require outcome data.
+
+## Reproduce in three commands
 
 Use Python 3.11 from this directory. The default dataset is a deterministic synthetic fixture.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements-lock.txt
 python -m tower.pipeline --source synthetic
 python -m uvicorn tower.api:app --host 127.0.0.1 --port 8100
 ```
@@ -38,7 +52,7 @@ The [saved Olist benchmark](reports/olist-benchmark.json) records outcome preval
 ## Verification and deployment recipe
 
 ```powershell
-python -m pip install -r requirements-dev.txt
+python -m pip install --require-hashes -r requirements-lock.txt
 python -m pytest -q
 docker build -t delivery-sla .
 docker run --rm -p 127.0.0.1:8100:8100 delivery-sla
@@ -46,4 +60,30 @@ docker run --rm -p 127.0.0.1:8100:8100 delivery-sla
 
 The Docker recipe builds the synthetic demo. The CI definition exercises batch rollback, repeat delivery, schema rejection, arrival-time backfill, same-day SLA labels, temporal label safety and the API. Local runs are recorded in the handoff. A production installation would need authentication, managed storage, job scheduling and an evaluation over live outcomes.
 
+## Data licences
+
+Olist publisher metadata labels its dataset “CC BY-NC-SA 4.0”. Covered uses require attribution, non-commercial use and share-alike distribution of adaptations. MIT applies to the project code. [Olist publisher metadata](https://www.kaggle.com/api/v1/datasets/view/olistbr/brazilian-ecommerce) · [Licence text](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## Model artifact integrity
+
+Joblib deserializes pickle. Use artifacts and manifests from a trusted local training run. For a known older artifact, `python -m tower.model_artifact path/to/model.joblib` creates its adjacent SHA-256 manifest. The digest verifies the bytes read from disk before the API deserializes them.
+
+## AI assistance
+
 Development, tests and documentation were prepared with Codex assistance. Benchmark numbers come from the saved local execution, with the synthetic scenario labelled separately.
+
+## Results
+
+| Historical Olist replay with simulated receipt times | Logistic | Gradient boosting |
+| --- | ---: | ---: |
+| Holdout AP | 0.0745 | 0.0927 |
+| Holdout review share | 12.73% | 19.90% |
+| Holdout review recall | 22.40% | 51.63% |
+
+The saved report provides point estimates. [Benchmark](reports/olist-benchmark.json)
+
+## Evidence index
+
+[Historical evaluation and published inputs](reports) · [Stage A smoke protocol](docs/STAGE-A-SMOKE.md).
+
+[Stage A smoke protocol](docs/STAGE-A-SMOKE.md) · [Learning notes](docs/LEARN/stage-a.md).

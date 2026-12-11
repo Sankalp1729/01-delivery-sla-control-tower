@@ -12,6 +12,7 @@ import joblib
 import pandas as pd
 
 from .events import demo_batches, event, olist_batches, order_key
+from .model_artifact import write_manifest
 from .risk import eligible_deliveries, fit_risk
 from .warehouse import audit_rows, ingest, snapshot, warehouse
 
@@ -93,6 +94,7 @@ def run(source, raw, output):
             frame.to_parquet(bundle / "order_mart.parquet", index=False)
             predictions.to_parquet(bundle / "test_predictions.parquet", index=False)
             joblib.dump(model, bundle / "model.joblib")
+            write_manifest(bundle / "model.joblib")
             (bundle / "report.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
             try:
                 bundle.rename(destination.resolve())

@@ -1,10 +1,8 @@
-from functools import lru_cache
 import json
 import os
 import re
 from pathlib import Path
 
-import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -12,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from threadpoolctl import threadpool_limits
 
 from .assistant import answer
+from .model_artifact import ModelIntegrityError, load_model, verified_bytes
 from .risk import INPUT_COLUMNS
 
 app = FastAPI(title="Delivery SLA Control Tower", version="1.0.0")
@@ -54,11 +53,6 @@ def active_run():
     return run
 
 
-@lru_cache(maxsize=4)
-def load_model(run):
-    return joblib.load(run / "model.joblib")
-
-
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(Path(__file__).resolve().parent / "dashboard.html")
@@ -66,7 +60,12 @@ def home():
 
 @app.get("/health")
 def health():
-    return {"status": "ready", "run": active_run().name}
+    run = active_run()
+    try:
+        verified_bytes(run / "model.joblib")
+    except ModelIntegrityError as error:
+        raise HTTPException(503, "The active model failed integrity verification.") from error
+    return {"status": "ready", "run": run.name}
 
 
 @app.get("/api/report")
@@ -78,7 +77,10 @@ def report():
 @app.post("/api/score")
 def score(order: Order):
     run = active_run()
-    bundle = load_model(run)
+    try:
+        bundle = load_model(run / "model.joblib")
+    except ModelIntegrityError as error:
+        raise HTTPException(503, "The active model failed integrity verification.") from error
     features = pd.DataFrame([order.model_dump()], columns=INPUT_COLUMNS)
     with threadpool_limits(limits=3):
         risk = float(bundle["model"].predict_proba(features)[0, 1])

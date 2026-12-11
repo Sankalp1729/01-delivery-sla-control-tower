@@ -1,7 +1,8 @@
-FROM python:3.11-slim
+FROM python:3.11.9-slim-bookworm
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && mkdir runtime && chown 10001:10001 runtime
+COPY requirements-lock.txt .
+RUN python -m pip install --no-cache-dir --require-hashes -r requirements-lock.txt \
+    && mkdir runtime && chown 10001:10001 runtime
 COPY tower tower
 USER 10001:10001
 RUN python -m tower.pipeline --source synthetic

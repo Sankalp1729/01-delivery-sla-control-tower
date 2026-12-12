@@ -1,0 +1,15 @@
+{
+  "id": "portfolio-stage-b6",
+  "frozen_on": "2026-12-12",
+  "study": "Retrospective predecessor Olist holdout. Retain existing eligibility, temporal maturity cutoffs, checkout features and validation model selection.",
+  "seed": 17,
+  "review_shares": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "queue": "floor(eligible orders * share), sort descending model score; ties follow purchase timestamp then order ID",
+  "metrics": "Report exact capacity, precision, recall, captured late orders, and full-holdout AP for each model. Show validation-selected model separately.",
+  "receipt_times": "simulated"
+}

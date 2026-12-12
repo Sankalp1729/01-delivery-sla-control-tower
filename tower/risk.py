@@ -66,13 +66,17 @@ def evaluate(labels, probability, threshold):
     }
 
 
-def fit_risk(orders):
-    training, validation, test, splits = temporal_split(orders)
-    candidates = {
+def risk_candidates():
+    return {
         "logistic": model(LogisticRegression(max_iter=400)),
         "histogram_gradient_boosting": model(HistGradientBoostingClassifier(
             max_iter=100, max_leaf_nodes=24, learning_rate=.085, random_state=17, early_stopping=False)),
     }
+
+
+def fit_risk(orders):
+    training, validation, test, splits = temporal_split(orders)
+    candidates = risk_candidates()
     validation_scores = {}
     holdout_results = {}
     thresholds = {}

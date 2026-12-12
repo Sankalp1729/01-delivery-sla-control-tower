@@ -21,7 +21,7 @@ The retrospective predecessor holdout contains 19,363 delivered orders with simu
 | 2,904 (15%) | 5.72% / 24.63% | 10.33% / 44.51% |
 | 3,872 (20%) | 5.68% / 32.64% | 9.01% / 51.78% |
 
-Predecessor holdout AP was 0.0745 for logistic and 0.0927 for boosting; the flagship's separately specified strict monthly-receipt arm had AP 0.0719. Different feature and evaluation protocols account for the separate figures. [Equal-capacity receipt](reports/stage-b6-2026-12-12.json) · [Frozen quotas](protocols/stage-b6.json)
+Predecessor holdout AP was 0.0745 for logistic and 0.0927 for boosting. The flagship's separately specified strict monthly-receipt arm had AP 0.0719. The two studies use different features and evaluation protocols. [Equal-capacity receipt](reports/stage-b6-2026-12-12.json) · [Frozen quotas](protocols/stage-b6.json) · [Stage B6 learning notes](docs/LEARN/stage-b6.md)
 
 ## What did not work
 

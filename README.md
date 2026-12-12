@@ -6,7 +6,22 @@ Reconstruct delivery history from order events, measure promised-date misses and
 
 ## Decision
 
-Queue orders for manual review at checkout. Validation selects by average precision and sets the cutoff at 10% review capacity. Holdout review share reached 12.73% for logistic and 19.90% for gradient boosting. A matched comparison at 5%, 10%, 15% and 20% capacity is planned.
+Queue orders for manual review at checkout. Validation selects by average precision and sets the cutoff at 10% review capacity. Holdout review share reached 12.73% for logistic and 19.90% for gradient boosting. The equal-capacity results below compare the same number of orders.
+
+## Equal-capacity review
+
+This project is the predecessor of the Delivery Reliability Platform. The flagship's frozen study is authoritative for receipt-time and feature leakage claims. This repository documents the earlier checkout benchmark with its own eligible orders and feature definitions.
+
+The retrospective predecessor holdout contains 19,363 delivered orders with simulated receipt timing. Validation selected logistic regression. At the same holdout capacity, histogram gradient boosting captured more late orders at each tested quota. At the 10% quota it caught 237 against logistic regression's 136. The quota comparison is a ranking diagnostic.
+
+| Reviews | Logistic precision / recall | Gradient boosting precision / recall |
+|---|---:|---:|
+| 968 (5%) | 9.09% / 13.06% | 12.60% / 18.10% |
+| 1,936 (10%) | 7.02% / 20.18% | 12.24% / 35.16% |
+| 2,904 (15%) | 5.72% / 24.63% | 10.33% / 44.51% |
+| 3,872 (20%) | 5.68% / 32.64% | 9.01% / 51.78% |
+
+Predecessor holdout AP was 0.0745 for logistic and 0.0927 for boosting; the flagship's separately specified strict monthly-receipt arm had AP 0.0719. Different feature and evaluation protocols account for the separate figures. [Equal-capacity receipt](reports/stage-b6-2026-12-12.json) · [Frozen quotas](protocols/stage-b6.json)
 
 ## What did not work
 

@@ -1,0 +1,110 @@
+{
+  "basis": "Retrospective historical Olist delivered orders with simulated receipt times",
+  "split": {
+    "validation_start": "2018-03-03",
+    "holdout_start": "2018-05-26",
+    "training_unmatured_excluded": 3677,
+    "validation_unmatured_excluded": 2000
+  },
+  "holdout_orders": 19363,
+  "holdout_late_orders": 674,
+  "validation_selected": "logistic",
+  "models": {
+    "logistic": {
+      "validation_ap": 0.17143887594139734,
+      "holdout_ap": 0.07454803186464634,
+      "equal_review": [
+        {
+          "requested_share": 0.05,
+          "reviews": 968,
+          "captured_late": 88,
+          "precision": 0.09090909090909091,
+          "recall": 0.13056379821958458
+        },
+        {
+          "requested_share": 0.1,
+          "reviews": 1936,
+          "captured_late": 136,
+          "precision": 0.07024793388429752,
+          "recall": 0.20178041543026706
+        },
+        {
+          "requested_share": 0.15,
+          "reviews": 2904,
+          "captured_late": 166,
+          "precision": 0.05716253443526171,
+          "recall": 0.24629080118694363
+        },
+        {
+          "requested_share": 0.2,
+          "reviews": 3872,
+          "captured_late": 220,
+          "precision": 0.056818181818181816,
+          "recall": 0.3264094955489614
+        }
+      ]
+    },
+    "histogram_gradient_boosting": {
+      "validation_ap": 0.15960982655211997,
+      "holdout_ap": 0.0926883203894054,
+      "equal_review": [
+        {
+          "requested_share": 0.05,
+          "reviews": 968,
+          "captured_late": 122,
+          "precision": 0.12603305785123967,
+          "recall": 0.18100890207715134
+        },
+        {
+          "requested_share": 0.1,
+          "reviews": 1936,
+          "captured_late": 237,
+          "precision": 0.12241735537190082,
+          "recall": 0.3516320474777448
+        },
+        {
+          "requested_share": 0.15,
+          "reviews": 2904,
+          "captured_late": 300,
+          "precision": 0.10330578512396695,
+          "recall": 0.44510385756676557
+        },
+        {
+          "requested_share": 0.2,
+          "reviews": 3872,
+          "captured_late": 349,
+          "precision": 0.09013429752066116,
+          "recall": 0.5178041543026706
+        }
+      ]
+    }
+  },
+  "source_mart_sha256": "d6aeb1a8437c291217b61449760a43132f39195c5c37a91928c2df1dddd90e09",
+  "provenance": {
+    "command": [
+      "python.exe",
+      "-m",
+      "tower.review_quotas",
+      "--mart",
+      "runtime/olist/runs/99a0657dc0b34bfc90/order_mart.parquet",
+      "--output",
+      "runtime/stage-b6-2026-12-12/metrics.json"
+    ],
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "os": "Windows-10-10.0.26300-SP0",
+    "source_commit": "d451bb32af7976eece85ea4ba1de974e2c180727",
+    "protocol_commit": "4e556020fd20c31ca9752875890e00330c698d88",
+    "protocol_sha256": "4a173cfba722269337d0881d1078972f780d26eb4af4711fca187b8dfb7f98a2",
+    "seed": 17,
+    "packages": {
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.3.2",
+      "pyarrow": "21.0.0"
+    }
+  },
+  "historical_replay": {
+    "sha256": "f26a0ae0064952019995643c8ccbd3458f04dcd238e1b1fc5721d4420ec292be",
+    "backfill_replay_noop": 1
+  }
+}
